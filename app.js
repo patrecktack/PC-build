@@ -58,6 +58,7 @@
       t = `<strong>Prezzi stimati</strong> per ${esc(neg.nome)}, in ${chf ? "franchi" : "euro"}: i prezzi del negozio non ci sono ancora. Controlla sempre il prezzo nel negozio.`;
     } else {
       t = `<strong>Prezzi di ${esc(neg.nome)}</strong> in ${chf ? "franchi" : "euro"}, visti con la ricerca sul web il ${dataLunga(neg.data_prezzi)}: possono essere cambiati, controllali nel negozio prima di comprare.` +
+        (c.non_disponibili ? ` Abbiamo tolto i ${c.non_disponibili} pezzi che la ricerca dava non disponibili. Il prezzo e la disponibilità di oggi li vedi col pulsante «Vedi su ${esc(neg.nome)}» di ogni pezzo.` : "") +
         (c.stimati ? ` ${c.stimati} pezzi su ${c.veri + c.stimati} hanno ancora un prezzo stimato, segnato «stimato».` : "");
     }
     $("#nota-prezzi").innerHTML = t;
@@ -133,11 +134,14 @@
     const segno = x.stimato
       ? `<span class="segno stimato" title="Prezzo stimato da noi: il prezzo del negozio non c'è ancora">stimato</span>`
       : `<span class="segno visto" title="Prezzo visto con la ricerca sul web il ${dataLunga(x.visto)}: controllalo nel negozio">visto il ${dataCorta(x.visto)}</span>`;
-    const testoLink = (x.stimato ? "Cerca su " : "Apri su ") + neg.nome;
+    // «Vedi su»: la pagina del prodotto, con il prezzo e la disponibilità di oggi (Patrick, 05/12/2026 15:42:29);
+    // «Cerca su»: per i pezzi che hanno solo il link di ricerca del negozio
+    const cerca = x.stimato || /\/(search|s)\?/.test(x.link);
+    const testoLink = (cerca ? "Cerca su " : "Vedi su ") + neg.nome;
     return `<li><span class="riga-cat"><span class="cat">${NOMI_CAT[cat]}</span>${segno}</span>` +
       `<span class="nome">${esc(x.nome)}</span><span class="prezzo">${s}</span>` +
       `<span class="dettaglio">${esc(dettaglio(cat, x))}</span>` +
-      `<a class="link" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(testoLink)} ↗</a>` +
+      `<a class="link" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer" title="Il prezzo e la disponibilità di oggi, nel negozio">${esc(testoLink)} ↗</a>` +
       (x.nome_catalogo ? `<span class="al-posto">Stesso tipo del modello del nostro catalogo: ${esc(x.nome_catalogo)}</span>` : "") +
       `</li>`;
   }
