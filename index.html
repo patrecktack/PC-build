@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build PC: l'IA sceglie i pezzi</title>
+<meta name="description" content="Scegli il negozio, l'uso e il budget: un'IA addestrata da noi ti propone una build per PC compatibile, coi prezzi di Digitec in franchi o di Amazon.de in euro.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2.5' fill='none' stroke='white' stroke-width='2.2'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header class="testa">
+  <div class="testa-dentro">
+    <div class="marchio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="12" y="12" width="8" height="8" rx="1.5" fill="currentColor"/><path d="M11 3v4M16 3v4M21 3v4M11 25v4M16 25v4M21 25v4M3 11h4M3 16h4M3 21h4M25 11h4M25 16h4M25 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Build PC</span>
+    </div>
+    <h1>La build giusta per te, scelta da un'IA nostra</h1>
+    <p>Dici dove compri, per cosa lo usi e quanto vuoi spendere. L'IA sceglie i pezzi, tutti compatibili tra loro, coi prezzi del negozio.</p>
+  </div>
+</header>
+
+<main class="griglia">
+  <form id="modulo" class="carta modulo" novalidate>
+    <fieldset class="passo">
+      <legend><span class="num">1</span>Dove compri</legend>
+      <div class="negozi">
+        <label class="negozio">
+          <input type="radio" name="negozio" value="digitec" checked>
+          <span class="riquadro"><strong>Digitec</strong><small>prezzi in franchi, CHF</small></span>
+        </label>
+        <label class="negozio">
+          <input type="radio" name="negozio" value="amazon">
+          <span class="riquadro"><strong>Amazon.de</strong><small>prezzi in euro, EUR</small></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="passo">
+      <legend><span class="num">2</span>Per cosa lo usi</legend>
+      <div class="scelte scelte-uso">
+        <label><input type="radio" name="uso" value="gioco" checked><span>Giochi</span></label>
+        <label><input type="radio" name="uso" value="streaming"><span>Giochi e streaming</span></label>
+        <label><input type="radio" name="uso" value="ufficio"><span>Ufficio e studio</span></label>
+        <label><input type="radio" name="uso" value="foto_video"><span>Foto e video</span></label>
+        <label><input type="radio" name="uso" value="rendering"><span>Rendering 3D</span></label>
+        <label><input type="radio" name="uso" value="ia_locale"><span>IA in locale</span></label>
+      </div>
+      <div id="campo-risoluzione" class="sotto">
+        <p class="sotto-titolo" id="titolo-risoluzione">Risoluzione del monitor</p>
+        <div class="scelte" role="radiogroup" aria-labelledby="titolo-risoluzione">
+          <label><input type="radio" name="risoluzione" value="1080"><span>1080p</span></label>
+          <label><input type="radio" name="risoluzione" value="1440" checked><span>1440p</span></label>
+          <label><input type="radio" name="risoluzione" value="4k"><span>4K</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="passo">
+      <legend><span class="num">3</span>Le marche</legend>
+      <div class="marche">
+        <div>
+          <p class="sotto-titolo" id="titolo-cpu">Processore</p>
+          <div class="scelte" role="radiogroup" aria-labelledby="titolo-cpu">
+            <label><input type="radio" name="cpu_marca" value="AMD"><span>AMD</span></label>
+            <label><input type="radio" name="cpu_marca" value="Intel"><span>Intel</span></label>
+            <label><input type="radio" name="cpu_marca" value="qualsiasi" checked><span>Indifferente</span></label>
+          </div>
+        </div>
+        <div>
+          <p class="sotto-titolo" id="titolo-gpu">Scheda video</p>
+          <div class="scelte" role="radiogroup" aria-labelledby="titolo-gpu">
+            <label><input type="radio" name="gpu_marca" value="NVIDIA"><span>NVIDIA</span></label>
+            <label><input type="radio" name="gpu_marca" value="AMD"><span>AMD</span></label>
+            <label><input type="radio" name="gpu_marca" value="qualsiasi" checked><span>Indifferente</span></label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="passo">
+      <legend><span class="num">4</span><label for="budget">Budget</label></legend>
+      <div class="budget-numero">
+        <span class="moneta" id="moneta-prima"></span>
+        <input type="number" id="budget" name="budget" min="300" max="20000" step="50" value="1500" inputmode="numeric">
+        <span class="moneta" id="moneta-dopo"></span>
+      </div>
+      <input type="range" id="budget-cursore" min="600" max="7000" step="50" value="1500" aria-label="Budget, cursore">
+      <div class="cursore-scala"><span id="scala-min"></span><span id="scala-max"></span></div>
+    </fieldset>
+
+    <details class="altro">
+      <summary>Altre richieste</summary>
+      <fieldset>
+        <legend class="sotto-titolo">Grandezza</legend>
+        <div class="scelte">
+          <label><input type="radio" name="formato" value="normale" checked><span>Normale</span></label>
+          <label><input type="radio" name="formato" value="piccolo"><span>Piccolo (Mini ITX)</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="sotto-titolo">Ho già</legend>
+        <div class="scelte">
+          <label><input type="checkbox" name="ho_gia" value="case"><span>Case</span></label>
+          <label><input type="checkbox" name="ho_gia" value="alimentatore"><span>Alimentatore</span></label>
+          <label><input type="checkbox" name="ho_gia" value="disco"><span>Disco</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="sotto-titolo"><label for="note">Note</label></legend>
+        <textarea id="note" rows="2" placeholder="Per esempio: lo voglio piccolo, ho già il case"></textarea>
+        <p class="aiuto">Per ora le note capiscono solo la grandezza («piccolo», «mini», «itx») e i pezzi che hai già («ho già il case», «l'alimentatore», «il disco»).</p>
+      </fieldset>
+    </details>
+
+    <button type="submit" class="vai">Crea la build</button>
+  </form>
+
+  <section id="risultato" class="carta risultato" aria-live="polite">
+    <div class="attesa">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="18" y="18" width="12" height="12" rx="2" fill="currentColor" opacity=".35"/><path d="M17 4v6M24 4v6M31 4v6M17 38v6M24 38v6M31 38v6M4 17h6M4 24h6M4 31h6M38 17h6M38 24h6M38 31h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <p><strong>La tua build comparirà qui</strong></p>
+      <p>Scegli negozio, uso e budget, poi premi «Crea la build».</p>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <p id="nota-prezzi"></p>
+  <p>I link portano ai negozi. Questo sito non è di Digitec né di Amazon e non guadagna niente dai link.</p>
+  <p>L'IA è nostra: un algoritmo addestrato su <span id="n-esempi"></span> build di esempio. Nessun dato esce dal tuo browser.</p>
+  <p>Dati dei pezzi: <a href="https://github.com/docyx/pc-part-dataset">pc-part-dataset</a> (MIT, da PCPartPicker). Socket, memoria e consumi: <a href="https://en.wikipedia.org/">Wikipedia</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</footer>
+
+<script src="dati.js"></script>
+<script src="motore.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Prova del motore</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px}pre{white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Prova del motore JavaScript</h1>
+<p>Per ogni negozio confronta le build del motore JavaScript con quelle del motore Python (prove.js). Poi l'esca: cambia di poco una regola e deve trovare differenze.</p>
+<pre id="esito">in corso…</pre>
+<script src="dati.js"></script>
+<script src="motore.js"></script>
+<script src="prove.js"></script>
+<script>
+"use strict";
+function confronta(chiave) {
+  let uguali = 0;
+  const diversi = [];
+  const pezzi = window.NEGOZI[chiave].pezzi;
+  for (const caso of window.PROVE[chiave]) {
+    const b = Motore.migliore(pezzi, caso.richiesta, window.MODELLO.pesi[caso.richiesta.uso]);
+    const presa = b === null ? null : Object.fromEntries(Object.entries(b.scelte).map(([k, v]) => [k, v ? v.id : null]));
+    const ok = JSON.stringify(presa) === JSON.stringify(caso.attesa) && (b === null ? caso.costo === null : b.costo === caso.costo);
+    if (ok) uguali++; else diversi.push(JSON.stringify(caso.richiesta));
+  }
+  return { uguali, totale: window.PROVE[chiave].length, diversi };
+}
+const righe = [];
+window.ESITO = {};
+for (const chiave of Object.keys(window.PROVE)) {
+  const vero = confronta(chiave);
+  const vecchio = Motore.regole.ALTRO_W;
+  Motore.regole.ALTRO_W = 120;            // l'esca: 40 W in più cambiano qualche alimentatore
+  const esca = confronta(chiave);
+  Motore.regole.ALTRO_W = vecchio;
+  righe.push(
+    chiave + " (" + window.NEGOZI[chiave].negozio.moneta + "): " + vero.uguali + " build uguali su " + vero.totale,
+    ...vero.diversi.map(d => "  diversa: " + d),
+    "  esca (ALTRO_W 120): " + (vero.totale - esca.uguali) + " build diverse su " + esca.totale + (esca.uguali < esca.totale ? " → l'esca è trovata" : " → ESCA NON TROVATA"),
+  );
+  window.ESITO[chiave] = { vero, esca: { uguali: esca.uguali, totale: esca.totale } };
+}
+document.getElementById("esito").textContent = righe.join("\n");
+</script>
+</body>
+</html>
